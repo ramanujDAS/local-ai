@@ -1,0 +1,46 @@
+plugins {
+    id("io.micronaut.application") version "3.7.10"
+}
+
+version = "0.12"
+group = "com.local-ai"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    annotationProcessor("io.micronaut:micronaut-http-validation")
+    annotationProcessor("io.micronaut.security:micronaut-security-annotations")
+    annotationProcessor ("io.micronaut:micronaut-inject-java")
+    implementation("io.micronaut:micronaut-http-server-netty")
+    runtimeOnly("ch.qos.logback:logback-classic")
+    implementation("io.micronaut.security:micronaut-security-jwt")
+    implementation "io.micronaut:micronaut-inject"
+
+    annotationProcessor("io.micronaut.langchain4j:micronaut-langchain4j-processor:1.5.0")
+    implementation("io.micronaut.langchain4j:micronaut-langchain4j-core:1.5.0")
+    implementation("io.micronaut.langchain4j:micronaut-langchain4j-ollama:1.5.0")
+
+    implementation("io.micronaut.langchain4j:micronaut-langchain4j-store-qdrant:1.5.0")
+    implementation("dev.langchain4j:langchain4j:0.36.2")
+
+
+    implementation("io.micronaut:micronaut-http-client")
+    implementation("io.micronaut:micronaut-jackson-databind")
+
+}
+
+application {
+    mainClass.set("com.local-ai.Application")
+}
+java {
+    sourceCompatibility = JavaVersion.toVersion("17")
+    targetCompatibility = JavaVersion.toVersion("17")
+}
+
+
+
+
+
+
